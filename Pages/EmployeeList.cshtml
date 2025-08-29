@@ -1,0 +1,39 @@
+﻿@page
+@model EmployeeFrontEndClient.Pages.EmployeeListModel
+@{
+    ViewData["Title"] = "Employees List";
+}
+
+<h1>Employees List</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-success">Create New Employee</a>
+</p>
+
+<table class="table mt-5">
+    <thead>
+        <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Role</th>
+            <th scope="col">Email</th>
+            <th scope="col">Address</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var employee in Model.Employees)
+        {
+            <tr>
+                <td>@employee.Name</td>
+                <td>@employee.Role</td>
+                <td>@employee.Email</td>
+                <td>@employee.Address</td>
+                <td>
+                    <a asp-page="Edit" asp-route-id="@employee.Id" class="btn btn-primary">Edit</a>
+                    <a asp-page="Delete" asp-route-id="@employee.Id" class="btn btn-primary">Delete</a>
+                    
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
